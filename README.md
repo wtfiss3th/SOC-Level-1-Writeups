@@ -2,6 +2,8 @@
 Writeups and analysis notes from TryHackMe's SOC Level 1 path, covering log analysis, SIEM, network security, and incident response
 
 **ABOUT ME**
+
+
 LinkedIn: www.linkedin.com/in/seth-barack-199142408
 
 Working through TryHackMe's SOC Level 1 (SAL1) path — building foundational blue team skills in log analysis, SIEM, network security, and incident response.
