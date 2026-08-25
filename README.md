@@ -6,6 +6,13 @@ LinkedIn: [your LinkedIn URL here]
 
 Working through TryHackMe's SOC Level 1 (SAL1) path — building foundational blue team skills in log analysis, SIEM, network security, and incident response.
 
+**WRITE-UPS**
+| Room | Category | Difficulty | Writeup |
+|------|----------|------------|---------|
+| The Greenholt Phish | Phishing Analysis | Easy | [Link](./the-greenholt-phish/README.md) |
+
+_(Table updated as new rooms are completed — add a row per room.)_
+
 **A Note on Answers**
 Specific answer values (flags, IOCs, exact log entries used as answers) are blurred or redacted in screenshots throughout this repo, out of respect for other learners and TryHackMe's community guidelines. The goal here is to document analysis process and reasoning, not to spoil rooms for others.
 
