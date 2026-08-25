@@ -153,3 +153,37 @@ Answer: blurred in image.
 
 
 Answer: blurred in image.
+
+
+
+# # Indicators of Compromise (IOCs)
+
+| Type | Value | Notes |
+|------|-------|-------|
+| Originating IP | redacted | Found in "Received from" header, traced via IP lookup |
+|Sender email | redacted | Differs from Reply-To address |
+| Reply-To email | redacted | Mismatch with sender's email — common phishing red flag |
+| Return-Path domain | redacted | Used for SPF/DMARC checks |
+| Attachment filename | redacted | Found via keyword search in raw email source |
+SHA256 hash | redacted | Generated locally, checked against VirusTotal |
+| File type | redacted | Attachment was a .rar archive — a common technique used to evade email security scanning and conceal malicious payloads |
+
+
+
+# # MITRE ATT&CK Mapping
+
+| Technique | ID | Description |
+|-----------|-----|--------------|
+| Phishing | T1566 | Initial delivery vector used to target the sales executive |
+| Spearphishing Attachment | T1566.001 | Malicious file attached to the email as the payload delivery method |
+
+
+# # Verdict
+
+Based on the header analysis — including a mismatch between the sender's email and Reply-To address, a suspicious originating IP, and the SPF/DMARC record results — combined with the fact that the attachment was a .rar archive (a common technique used to bypass email security scanning and conceal malicious payloads), this email displays multiple established indicators of a phishing attempt rather than legitimate correspondence from the known customer.
+
+# # Key Takeaways
+
+- Reply-To and From address mismatches are a strong, easy-to-check red flag in phishing triage.
+- SPF and DMARC records are essential for verifying whether a sending server was actually authorized to send on behalf of the claimed domain.
+- File type verification matters — attackers often disguise malicious attachments with misleading extensions or icons, so hash and file-type checks against tools like VirusTotal are a critical step before trusting any attachment.
