@@ -182,6 +182,6 @@ For this task, I manually appended /office365/flag.txt to the URL in the browser
 
 ## Verdict
 
-**Malicious **— Confirmed Phishing Campaign
+**Malicious** — Confirmed Phishing Campaign
 
 The investigation confirms this was a credential-harvesting phishing campaign impersonating Microsoft Office 365. The adversary sent a spoofed email with a malicious attachment (disguised as a "Quote for Services Rendered") that redirected victims to a fake Office 365 login page hosted on kennaroads.buzz. VirusTotal analysis of the retrieved phishing kit returned 31/64 vendor detections, categorizing it as both phishing and a second malware category: Trojan, indicating the kit does more than simple credential capture. A server misconfiguration (directory listing enabled) allowed direct retrieval of the kit, exposed logs, and captured credentials — several employees had credentials compromised as a result.
