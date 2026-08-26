@@ -143,3 +143,45 @@ For this task, I manually appended /office365/flag.txt to the URL in the browser
 <img width="891" height="447" alt="base64 1" src="https://github.com/user-attachments/assets/7b4f663d-b791-418f-9461-58affd8b41c3" />
 
 <img width="951" height="493" alt="base64 2" src="https://github.com/user-attachments/assets/3a148011-3e04-494d-9ae4-18fd23e273b4" />
+
+
+
+## Indicator of Compromise (IOCs)
+## Indicators of Compromise (IOCs)
+
+| Type | Indicator | Description |
+|---|---|---|
+| Root Domain | `kennaroads.buzz` | Hosting domain for phishing kit and redirection |
+| Full Redirection URL | `https://kennaroads.buzz/data/Update365/office365` | Initial redirect path from malicious attachment |
+| Sender Email | `[Accounts.Payable@groupmarketingonline.icu]` | Address used to send phishing emails |
+| Adversary Collection Email | `[m3npat@yandex.com]` | Address configured in `submit.php` to receive stolen credentials |
+| Victim Email (repeat submission) | `[michael.ascot@swiftspend.finance]` | Email address found submitting credentials multiple times |
+| Archive File | `Update365.zip` | Phishing kit archive exposed via directory listing |
+| Archive SHA256 | `[ba3c15267393419eb08c7b2652b8b6b39b406ef300ae8a18fee4d16b19ac9686` | Hash of the phishing kit archive |
+| Server | Apache/2.4.56 (Debian) | Web server software hosting the phishing kit |
+| Exposed Paths | `/data/`, `/data/Update365/`, `/data/Update365/office365/` | Directories exposed via misconfigured indexing |
+| Log File | `/data/Update365/log.txt` | Exposed file containing captured victim credentials |
+
+
+
+## MITRE ATT&CK Mapping
+
+| Tactic | Technique | ID |
+|---|---|---|
+| Initial Access | Phishing | T1566 |
+| Initial Access | Phishing: Spearphishing Attachment | T1566.001 |
+| Initial Access | Phishing: Spearphishing Link | T1566.002 |
+| Resource Development | Acquire Infrastructure: Domains | T1583.001 |
+| Resource Development | Develop Capabilities: Malware (phishing kit) | T1587.001 |
+| Credential Access | Input Capture | T1056 |
+| Credential Access | Adversary-in-the-Middle (fake login portal) | T1557 |
+| Collection | Email Collection | T1114 |
+| Exfiltration | Exfiltration Over Web Service / Automated Exfiltration | T1567 / T1020 |
+| Defense Evasion | Masquerading (branded as Office365/Microsoft) | T1036 |
+
+
+## Verdict
+
+**Malicious **— Confirmed Phishing Campaign
+
+The investigation confirms this was a credential-harvesting phishing campaign impersonating Microsoft Office 365. The adversary sent a spoofed email with a malicious attachment (disguised as a "Quote for Services Rendered") that redirected victims to a fake Office 365 login page hosted on kennaroads.buzz. VirusTotal analysis of the retrieved phishing kit returned 31/64 vendor detections, categorizing it as both phishing and a second malware category: Trojan, indicating the kit does more than simple credential capture. A server misconfiguration (directory listing enabled) allowed direct retrieval of the kit, exposed logs, and captured credentials — several employees had credentials compromised as a result.
