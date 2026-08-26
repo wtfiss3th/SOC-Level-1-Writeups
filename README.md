@@ -12,6 +12,7 @@ Working through TryHackMe's SOC Level 1 (SAL1) path — building foundational bl
 | Room | Category | Difficulty | Writeup |
 |------|----------|------------|---------|
 | The Greenholt Phish | Phishing Analysis | Easy | [Link](./the-greenholt-phish/README.md) |
+| Snapped Phish-ing Line | Phishing Analysis | Easy | [Link](./snapped-phishing-line/README.md) |
 
 _(Table updated as new rooms are completed — add a row per room.)_
 
